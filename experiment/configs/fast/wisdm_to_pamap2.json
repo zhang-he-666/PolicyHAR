@@ -1,0 +1,19 @@
+{
+  "task": "cross_dataset",
+  "transfer_mode": "knowledge_only",
+  "source_dataset": "WISDM",
+  "target_dataset": "PAMAP2",
+  "data_root": "../../../../data",
+  "window_seconds": 10.0,
+  "stride_seconds": 10.0,
+  "target_fs": 20.0,
+  "max_windows_per_subject_class": 12,
+  "eval_per_class": 20,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

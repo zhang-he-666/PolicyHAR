@@ -1,0 +1,17 @@
+{
+  "task": "cross_position",
+  "dataset": "PAMAP2",
+  "transfer_mode": "knowledge_only",
+  "source_positions": ["hand"],
+  "target_position": "ankle",
+  "data_root": "../../../../data",
+  "held_subjects": ["105", "106"],
+  "eval_per_class": 20,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 4,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

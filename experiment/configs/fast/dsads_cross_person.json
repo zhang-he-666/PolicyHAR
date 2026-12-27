@@ -1,0 +1,18 @@
+{
+  "task": "dsads_cross_person",
+  "data_root": "../../../../data",
+  "positions": ["torso", "right_arm", "left_arm", "right_leg", "left_leg"],
+  "subjects": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
+  "held_subjects": ["p2", "p4"],
+  "window_seconds": 5.0,
+  "stride_seconds": 5.0,
+  "target_fs": 25.0,
+  "eval_per_class": 10,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

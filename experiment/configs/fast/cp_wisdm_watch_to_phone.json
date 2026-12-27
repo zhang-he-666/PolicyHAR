@@ -1,0 +1,18 @@
+{
+  "task": "cross_position",
+  "dataset": "WISDM",
+  "transfer_mode": "knowledge_only",
+  "source_positions": ["watch"],
+  "target_position": "phone",
+  "data_root": "../../../../data",
+  "held_subjects": ["1641", "1642", "1643", "1644", "1645", "1646", "1647", "1648", "1649", "1650"],
+  "max_windows_per_subject_class": 12,
+  "eval_per_class": 30,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

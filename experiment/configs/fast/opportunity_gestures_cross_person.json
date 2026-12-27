@@ -1,0 +1,19 @@
+{
+  "task": "opportunity_cross_person",
+  "label_task": "gestures",
+  "data_root": "../../../../data",
+  "positions": ["back", "rua", "rla", "lua", "lla"],
+  "subjects": ["S1", "S2", "S3", "S4"],
+  "held_subjects": ["S4"],
+  "window_seconds": 1.0,
+  "stride_seconds": 0.5,
+  "target_fs": 30.0,
+  "eval_per_class": 12,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 4,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}
