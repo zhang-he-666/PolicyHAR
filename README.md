@@ -1,8 +1,5 @@
 # PolicyHAR: Evidence-Grounded Closed-Loop Probing for Training-Free Human Activity Recognition
 
-**PolicyHAR** is a training-free, closed-loop probing policy framework for wearable IMU Human Activity Recognition (HAR). Offline, PolicyHAR applies Pooled-SD and Fisher-weighted statistical profiling across sensor placements to distill source-domain knowledge into concise textual Task Guidance ($K_\tau$) and placement-weighted reference evidence ($\mathcal{E}_\tau$). Online, a frozen LLM executes a three-stage closed-loop policy—coarse evidence pruning, fine-grained reasoning with Fast-Path early exit, and targeted physical probing—to handle unseen subjects, unseen datasets, unseen sensor placements, and open-vocabulary benchmarks (AnyMo-Bench) without parameter updates.
-
----
 
 ## Repository Structure
 
