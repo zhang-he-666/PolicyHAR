@@ -1,7 +1,3 @@
-"""
-特征提取实现
-提取可比较的运动表示
-"""
 import numpy as np
 import pandas as pd
 from typing import List, Dict, Optional, Tuple
@@ -10,14 +6,12 @@ from .registry import FEATURE_REGISTRY, FeatureFamily, build_registry
 
 
 def compute_magnitude(acc: np.ndarray) -> np.ndarray:
-    """计算加速度模长"""
     if acc.ndim != 2 or acc.shape[1] != 3:
         raise ValueError("expected [T, 3] array")
     return np.linalg.norm(acc, axis=1)
 
 
 def magnitude_rms(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
-    """加速度模长 RMS"""
     if not np.isfinite(acc).all():
         return None, "invalid_input"
 
@@ -30,7 +24,6 @@ def magnitude_rms(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
 
 
 def magnitude_mean(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
-    """加速度模长均值"""
     if not np.isfinite(acc).all():
         return None, "invalid_input"
 
@@ -39,7 +32,6 @@ def magnitude_mean(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
 
 
 def magnitude_std(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
-    """加速度模长标准差"""
     if not np.isfinite(acc).all():
         return None, "invalid_input"
 
@@ -51,7 +43,6 @@ def magnitude_std(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
 
 
 def axis_mean(values: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
-    """单轴均值"""
     if not np.isfinite(values).all():
         return None, "invalid_input"
 
@@ -59,7 +50,6 @@ def axis_mean(values: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
 
 
 def magnitude_peak_frequency(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
-    """加速度模长主频"""
     if not np.isfinite(acc).all():
         return None, "invalid_input"
 
@@ -87,7 +77,6 @@ def magnitude_peak_frequency(acc: np.ndarray, fs: float) -> Tuple[Optional[float
 
 
 def magnitude_spectral_entropy(acc: np.ndarray, fs: float) -> Tuple[Optional[float], str]:
-    """功率谱熵"""
     if not np.isfinite(acc).all():
         return None, "invalid_input"
 
@@ -116,7 +105,6 @@ def magnitude_spectral_entropy(acc: np.ndarray, fs: float) -> Tuple[Optional[flo
 
 
 def autocorr_peak_lag(acc: np.ndarray, fs: float, min_lag_s: float = 0.3, max_lag_s: float = 2.0) -> Tuple[Optional[float], str]:
-    """自相关峰时延"""
     if not np.isfinite(acc).all():
         return None, "invalid_input"
 
