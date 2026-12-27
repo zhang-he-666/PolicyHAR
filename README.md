@@ -9,7 +9,7 @@
 │   ├── run_fast_har.py          # Main runner (Cross-Subject / Cross-Dataset / Cross-Position)
 │   └── configs/
 │       ├── fast/                # 28 main benchmark configurations
-│       └── zara_protocol/       # ZARA-aligned cross-dataset configurations
+│       └── zara_protocol/       # cross-dataset configurations
 ├── runtime/                     # PolicyHAR engine (zara_policy.py, multi_position.py, usage.py)
 ├── agents/                      # OpenAI-compatible LLM client and deterministic replay cache
 ├── data/                        # Dataset adapters and cross-dataset / cross-position loaders
