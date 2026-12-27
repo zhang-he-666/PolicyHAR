@@ -18,11 +18,7 @@
 ├── representation/              # Frozen Mantis-8M time-series encoder
 ├── retrieval/                   # FAISS cosine similarity retrieval bank
 ├── signal_processing/           # Physical windowing and resampling specification
-├── Zero/                        # AnyMo-Bench evaluation and AnyMo Table 2 fair comparison suite
-├── ablations/                   # 6 core component ablation scripts
-├── baselines/                   # Local & LLM baseline runners (kNN, Linear, RF, A&D, UniMTS, HARGPT, RAG-HAR)
 ├── efficent/                    # Cost-accuracy Pareto frontier and Fast-Path / Prefix Cache analysis
-└── tests/                       # Unit tests
 ```
 
 ---
