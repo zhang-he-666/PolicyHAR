@@ -1,7 +1,3 @@
-"""
-预处理与窗口切分
-把 IMU 记录变成有物理单位、可回溯的窗口
-"""
 import numpy as np
 import pandas as pd
 from scipy.signal import resample_poly
@@ -13,7 +9,6 @@ import hashlib
 
 @dataclass
 class Window:
-    """窗口数据结构"""
     window_id: str
     data: np.ndarray
     channels: List[str]
@@ -35,17 +30,6 @@ def segment_record(
     values: np.ndarray,
     max_gap_seconds: float = 0.1
 ) -> List[Tuple[int, int]]:
-    """
-    将记录按时间断点分段
-
-    Args:
-        timestamps: 时间戳数组
-        values: 数值数组
-        max_gap_seconds: 最大允许缺口（秒）
-
-    Returns:
-        段的 (起始索引, 结束索引) 列表
-    """
     if len(timestamps) == 0:
         return []
 
@@ -77,17 +61,7 @@ def resample_segment(
     fs_in: float,
     fs_out: float
 ) -> np.ndarray:
-    """
-    重采样信号段
 
-    Args:
-        x: 输入信号 [T, C]
-        fs_in: 输入采样率
-        fs_out: 输出采样率
-
-    Returns:
-        重采样后的信号
-    """
     if x.ndim != 2:
         raise ValueError("expected [time, channel] array")
 
@@ -108,19 +82,7 @@ def iter_windows(
     stride_seconds: float,
     t_start: float = 0.0
 ) -> List[Tuple[float, float, np.ndarray]]:
-    """
-    将信号段切分为窗口
 
-    Args:
-        x: 信号 [T, C]
-        fs: 采样率
-        window_seconds: 窗口长度（秒）
-        stride_seconds: 步长（秒）
-        t_start: 起始时间（秒）
-
-    Returns:
-        (窗口起始时间, 窗口结束时间, 窗口数据) 列表
-    """
     if x.ndim != 2:
         raise ValueError("expected [time, channel] array")
 
@@ -148,20 +110,7 @@ def process_recording(
     max_gap_seconds: float = 0.1,
     spec_version: str = "strict-window-v2"
 ) -> List[Window]:
-    """
-    处理单个录制的单个位置
 
-    Args:
-        df: 记录 DataFrame (timestamp, channel, value, unit, ...)
-        window_seconds: 窗口长度
-        stride_seconds: 步长
-        target_fs: 目标采样率
-        max_gap_seconds: 最大允许缺口
-        spec_version: 处理规范版本
-
-    Returns:
-        Window 对象列表
-    """
     for key in ("dataset_id","recording_id","position"):
         if key not in df or df[key].nunique() != 1:
             raise ValueError("process one physical recording and position at a time")
