@@ -1,14 +1,9 @@
-"""
-特征注册表
-定义所有可计算的特征及其元数据
-"""
 from typing import Dict, List, Callable, Any
 from dataclasses import dataclass
 from enum import Enum
 
 
 class FeatureFamily(Enum):
-    """特征族"""
     TIME_DOMAIN = "time_domain"
     FREQUENCY_DOMAIN = "frequency_domain"
     TEMPORAL_STRUCTURE = "temporal_structure"
@@ -17,7 +12,6 @@ class FeatureFamily(Enum):
 
 @dataclass
 class FeatureSpec:
-    """特征规范"""
     feature_id: str
     family: FeatureFamily
     description: str
@@ -145,7 +139,6 @@ GYRO_FEATURES = [
 
 
 def build_registry():
-    """构建完整注册表"""
     all_specs = TIME_DOMAIN_FEATURES + FREQUENCY_FEATURES + TEMPORAL_FEATURES + GYRO_FEATURES
 
     for spec_dict in all_specs:
