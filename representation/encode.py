@@ -68,7 +68,6 @@ def _trainer():
 
 
 def prepare_windows(windows, channels, order=CHANNEL_ORDER):
-    '''[N,T,C] -> [N,len(order),512]；缺通道直接报错，由调用方改查相容分区。'''
     x = np.asarray(windows, dtype=np.float32)
     if x.ndim != 3:
         raise ValueError('expected [batch, time, channel] array')
@@ -87,7 +86,6 @@ def prepare_windows(windows, channels, order=CHANNEL_ORDER):
 
 
 def encode_windows(windows, channels, order=CHANNEL_ORDER, batch_size=256):
-    '''冻结编码：返回 float32 [N, len(order)*HIDDEN]（未做 L2 归一化，入库时由 unit_rows 处理）。'''
     x = prepare_windows(windows, channels, order)
     with torch.inference_mode():
         z = _trainer().transform(x, batch_size=batch_size)
