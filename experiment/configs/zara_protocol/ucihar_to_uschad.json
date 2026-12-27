@@ -1,0 +1,20 @@
+{
+  "task": "cross_dataset",
+  "_protocol": "ZARA (ACL 2026) Appendix A.3.2: UCI-HAR -> USC-HAD, 5 shared classes, waist->hip, 50 Hz, 2.0 s non-overlapping on USC-HAD, held 13,14, 20/class (100 samples).",
+  "transfer_mode": "knowledge_only",
+  "source_dataset": "UCIHAR",
+  "target_dataset": "USCHAD",
+  "data_root": "../../../../data",
+  "target_held_subjects": ["13", "14"],
+  "window_seconds": 2.0,
+  "stride_seconds": 2.0,
+  "target_fs": 50.0,
+  "eval_per_class": 20,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

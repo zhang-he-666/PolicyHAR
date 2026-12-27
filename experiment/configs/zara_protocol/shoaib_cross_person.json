@@ -1,0 +1,19 @@
+{
+  "task": "shoaib_cross_person",
+  "_protocol": "ZARA (ACL 2026) Appendix A.3.1: subjects 1,9 held out; 5 pos; 2 s non-overlapping @ 50 Hz; 30/class -> 210 samples.",
+  "data_root": "../../../../data",
+  "positions": ["left_pocket", "right_pocket", "wrist", "upper_arm", "belt"],
+  "subjects": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+  "held_subjects": ["1", "9"],
+  "window_seconds": 2.0,
+  "stride_seconds": 2.0,
+  "target_fs": 50.0,
+  "eval_per_class": 30,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

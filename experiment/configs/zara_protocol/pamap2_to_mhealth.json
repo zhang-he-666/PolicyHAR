@@ -1,0 +1,21 @@
+{
+  "task": "cross_dataset",
+  "_protocol": "ZARA (ACL 2026) Appendix A.3.2: PAMAP2 -> MHEALTH, 7 shared classes, 3 pos (ankle,chest,wrist), 50 Hz, 2 s non-overlapping, held 1,6, 20/class (140 samples).",
+  "transfer_mode": "knowledge_only",
+  "source_dataset": "PAMAP2",
+  "target_dataset": "MHEALTH",
+  "positions": ["ankle", "chest", "wrist"],
+  "data_root": "../../../../data",
+  "target_held_subjects": ["1", "6"],
+  "window_seconds": 2.0,
+  "stride_seconds": 2.0,
+  "target_fs": 50.0,
+  "eval_per_class": 20,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

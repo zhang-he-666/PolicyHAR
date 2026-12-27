@@ -1,0 +1,13 @@
+{
+  "task": "ucihar_cross_person",
+  "_protocol": "ZARA (ACL 2026) Appendix A.3.1: 9 test subjects, 2.56 s @ 50 Hz, 40/class -> 240 samples.",
+  "data_root": "../../../../data",
+  "eval_per_class": 40,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}

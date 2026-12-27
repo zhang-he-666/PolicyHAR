@@ -1,0 +1,21 @@
+{
+  "task": "cross_dataset",
+  "_protocol": "ZARA (ACL 2026) Appendix A.3.2: PAMAP2 -> WISDM, 5 shared classes, wrist->hand, 20 Hz, 10 s non-overlapping, 8 held WISDM subjects, 30/class (150 samples).",
+  "transfer_mode": "knowledge_only",
+  "source_dataset": "PAMAP2",
+  "target_dataset": "WISDM",
+  "data_root": "../../../../data",
+  "target_held_subjects": ["1643", "1644", "1645", "1646", "1647", "1648", "1649", "1650"],
+  "window_seconds": 10.0,
+  "stride_seconds": 10.0,
+  "target_fs": 20.0,
+  "max_windows_per_subject_class": 12,
+  "eval_per_class": 30,
+  "k_per_class": 10,
+  "coarse_features": 10,
+  "fine_features": 8,
+  "max_shortlist": 3,
+  "enable_probing": true,
+  "repeats": 8,
+  "seed": 42
+}
