@@ -1,7 +1,3 @@
-"""
-冻结编码器与参考样本库
-建立能回到原始运动窗口的参考库
-"""
 import numpy as np
 import pandas as pd
 import faiss
@@ -11,15 +7,7 @@ import hashlib
 
 
 def unit_rows(x: np.ndarray) -> np.ndarray:
-    """
-    L2 归一化向量
 
-    Args:
-        x: 输入矩阵 [N, D]
-
-    Returns:
-        归一化后的矩阵
-    """
     x = np.ascontiguousarray(x, dtype=np.float32)
     norms = np.linalg.norm(x, axis=1, keepdims=True)
 
@@ -34,17 +22,7 @@ def build_reference_bank(
     metadata: pd.DataFrame,
     index_path: Optional[Path] = None
 ) -> Tuple[faiss.IndexFlatIP, np.ndarray]:
-    """
-    构建参考样本库
-
-    Args:
-        embeddings: 嵌入向量 [N, D]
-        metadata: 元数据表，必须包含 ref_id
-        index_path: 索引保存路径（可选）
-
-    Returns:
-        (FAISS 索引, ref_id 数组)
-    """
+   
     normalized = unit_rows(embeddings)
 
     dim = normalized.shape[1]
@@ -121,20 +99,6 @@ def search_reference_bank(
     position_weights: Optional[Dict[str, float]] = None,
     max_per_subject: Optional[int] = None,
 ) -> List[Dict]:
-    """
-    检索参考样本
-
-    Args:
-        query: 查询向量 [D] 或 [1, D]
-        index: FAISS 索引
-        ref_ids: 参考 ID 数组
-        k: 返回前 k 个
-        position_filter: 位置过滤（可选）
-        metadata: 元数据表（用于过滤）
-
-    Returns:
-        检索结果列表
-    """
     if k < 1:
         return []
     if query.ndim == 1:
