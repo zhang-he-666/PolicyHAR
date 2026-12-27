@@ -1,7 +1,4 @@
-"""
-活动对判别分析 (K2)
-为每一对活动构建可复算的判别知识
-"""
+
 import numpy as np
 import pandas as pd
 from typing import Tuple
@@ -16,19 +13,7 @@ def analyze_pair(
     n_repeats: int = 8,
     random_state: int = 42
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    """
-    分析单个活动对
 
-    Args:
-        features: 特征表 (window_id, activity, feature_id, value, subject_id, ...)
-        pair: (activity_a, activity_b)
-        group_col: 分组列名
-        n_repeats: 置换重复次数
-        random_state: 随机种子
-
-    Returns:
-        (统计表, 重要性表)
-    """
     activity_a, activity_b = pair
     pair_id = f"{activity_a}|{activity_b}"
 
