@@ -18,7 +18,6 @@
 ├── representation/              # Frozen Mantis-8M time-series encoder
 ├── retrieval/                   # FAISS cosine similarity retrieval bank
 ├── signal_processing/           # Physical windowing and resampling specification
-├── efficent/                    # Cost-accuracy Pareto frontier and Fast-Path / Prefix Cache analysis
 ```
 
 ---
